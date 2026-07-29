@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import SessionWrapper from "@/components/SessionWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,14 +26,16 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-zinc-950 text-white">
-        <Navbar className="sticky top-0 z-50" />
-        <main className="relative flex-1 w-full bg-zinc-950 overflow-hidden">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-size-[24px_24px]" />
-          <div className="relative z-10">
-            {children}
-          </div>
-        </main>
-        <Footer />
+        <SessionWrapper>
+          <Navbar className="sticky top-0 z-50" />
+          <main className="relative flex-1 w-full bg-zinc-950 overflow-hidden">
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-size-[24px_24px]" />
+            <div className="relative z-10">
+              {children}
+            </div>
+          </main>
+          <Footer />
+        </SessionWrapper>
       </body>
     </html>
   );
