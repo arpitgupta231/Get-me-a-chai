@@ -13,7 +13,7 @@ export default function Home() {
       </div>
     </div>
     <div className="h-0.5 bg-zinc-400 "></div>
-    <div className="text-white my-6 pb-10 ">
+    <div className="text-white my-6 pb-16 ">
       <h1 className="py-5 text-center font-bold text-4xl">Your Fans can buy you a Chai</h1>
       <div className="items flex container w-fit mx-auto gap-12 my-5">
         <div className="item w-70 p-8 flex items-center flex-col gap-6 border-zinc-600 border-2 rounded-2xl hover:bg-zinc-800 transition-all duration-300 ease-in">
