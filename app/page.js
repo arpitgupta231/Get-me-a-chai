@@ -12,7 +12,9 @@ export default function Home() {
       ">Buy Me a Chai <Image src="/tea.gif" alt="" width={88} height={88} /></div>
       <p className="text-zinc-600 text-lg">A Crowdfunding Platform for Creators. Get funded by your fans and followers. Start Now!!</p>
       <div className="my-10 space-x-3">
-        <button type="button" className=" bg-linear-to-tr from-zinc-500 to-white   focus:outline-none text-xl cursor-pointer  font-bold rounded-full  px-6 py-3 text-center leading-5 text-black ">Start Now</button>
+        <button type="button" className=" bg-linear-to-tr from-zinc-500 to-white   focus:outline-none text-xl cursor-pointer  font-bold rounded-full  px-6 py-3 text-center leading-5 text-black " onClick={()=>{
+          router.push('/login')
+        }}>Start Now</button>
         <button type="button" className=" bg-linear-to-tr from-zinc-500 to-white   focus:outline-none text-xl cursor-pointer  font-bold rounded-full  px-6 py-3 text-center leading-5 text-black " onClick={()=>{router.push('/about')}}>Read More</button>
       </div>
     </div>
@@ -37,9 +39,11 @@ export default function Home() {
     <div className="h-0.5 bg-zinc-400"></div>
     <div className="py-7 pb-20 flex flex-col gap-5 items-center">
       <h1 className="py-5 text-center font-bold text-6xl">Learn More about Us</h1>
-      <Link href="/about">
-        <button type="button" className=" bg-white to-white   focus:outline-none text-xl cursor-pointer  font-bold rounded-full  px-6 py-3 text-center leading-5 text-black w-fit   ">About Us</button>
-      </Link>
+      
+        <button type="button" className=" bg-white to-white   focus:outline-none text-xl cursor-pointer  font-bold rounded-full  px-6 py-3 text-center leading-5 text-black w-fit   " onClick={()=>{
+          router.push('/about')
+        }}>About Us</button>
+      
     </div>
     </>
   );

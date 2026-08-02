@@ -270,3 +270,8 @@ const About = () => {
 }
 
 export default About
+
+export const metadata = {
+  title: "About Get me a Chai",
+  description: "This page tells about the mission for this web app,process for a user to register and crowfund his/her idea",
+};
