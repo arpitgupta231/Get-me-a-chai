@@ -1,6 +1,10 @@
+"use client"
 import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router=useRouter()
   return (
     <>
     <div className="text-white flex flex-col justify-center items-center min-h-[44vh] mt-10 mb-3">
@@ -9,7 +13,7 @@ export default function Home() {
       <p className="text-zinc-600 text-lg">A Crowdfunding Platform for Creators. Get funded by your fans and followers. Start Now!!</p>
       <div className="my-10 space-x-3">
         <button type="button" className=" bg-linear-to-tr from-zinc-500 to-white   focus:outline-none text-xl cursor-pointer  font-bold rounded-full  px-6 py-3 text-center leading-5 text-black ">Start Now</button>
-        <button type="button" className=" bg-linear-to-tr from-zinc-500 to-white   focus:outline-none text-xl cursor-pointer  font-bold rounded-full  px-6 py-3 text-center leading-5 text-black ">Read More</button>
+        <button type="button" className=" bg-linear-to-tr from-zinc-500 to-white   focus:outline-none text-xl cursor-pointer  font-bold rounded-full  px-6 py-3 text-center leading-5 text-black " onClick={()=>{router.push('/about')}}>Read More</button>
       </div>
     </div>
     <div className="h-0.5 bg-zinc-400 "></div>
@@ -33,7 +37,9 @@ export default function Home() {
     <div className="h-0.5 bg-zinc-400"></div>
     <div className="py-7 pb-20 flex flex-col gap-5 items-center">
       <h1 className="py-5 text-center font-bold text-6xl">Learn More about Us</h1>
-      <button type="button" className=" bg-white to-white   focus:outline-none text-xl cursor-pointer  font-bold rounded-full  px-6 py-3 text-center leading-5 text-black w-fit   ">About Us</button>
+      <Link href="/about">
+        <button type="button" className=" bg-white to-white   focus:outline-none text-xl cursor-pointer  font-bold rounded-full  px-6 py-3 text-center leading-5 text-black w-fit   ">About Us</button>
+      </Link>
     </div>
     </>
   );
