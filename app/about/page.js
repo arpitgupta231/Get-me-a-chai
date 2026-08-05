@@ -1,9 +1,10 @@
+"use client"
 import React from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
-
+import { useRouter } from 'next/navigation'
 
 const About = () => {
+    const router = useRouter()
   return (
     <>
       {/* ── Hero Section ── */}
@@ -247,22 +248,19 @@ const About = () => {
           Join thousands of creators already building with Get Me a Chai. It only takes a minute to get started.
         </p>
         <div className="flex gap-4 flex-wrap justify-center">
-          <Link href="/login">
             <button
               type="button"
-              className="bg-linear-to-r from-white to-zinc-400 text-black font-bold rounded-full px-8 py-3.5 text-lg hover:brightness-110 transition-all duration-300 cursor-pointer shadow-lg shadow-white/20"
+              className="bg-linear-to-r from-white to-zinc-400 text-black font-bold rounded-full px-8 py-3.5 text-lg hover:brightness-110 transition-all duration-300 cursor-pointer shadow-lg shadow-white/20" onClick={()=>{router.push('/login')}}
             >
               Start Your Campaign
             </button>
-          </Link>
-          <Link href="/">
             <button
               type="button"
-              className="bg-zinc-800 border border-zinc-700 text-white font-bold rounded-full px-8 py-3.5 text-lg hover:bg-zinc-700 transition-all duration-300 cursor-pointer"
+              className="bg-zinc-800 border border-zinc-700 text-white font-bold rounded-full px-8 py-3.5 text-lg hover:bg-zinc-700 transition-all duration-300 cursor-pointer" onClick={()=>{router.push('/')}}
             >
               Back to Home
             </button>
-          </Link>
+
         </div>
       </section>
     </>
@@ -271,7 +269,3 @@ const About = () => {
 
 export default About
 
-export const metadata = {
-  title: "About Get me a Chai",
-  description: "This page tells about the mission for this web app,process for a user to register and crowfund his/her idea",
-};
