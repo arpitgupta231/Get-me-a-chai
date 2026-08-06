@@ -1,1 +1,37 @@
 @import "tailwindcss";
+
+/* ── Crowdfund page utilities ────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s ease-out both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeUp 0.9s ease-out both;
+  animation-delay: 0.15s;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUp 0.9s ease-out both;
+  animation-delay: 0.3s;
+}
+
+/* Blinking live dot */
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.animate-blink {
+  animation: blink-dot 1.4s ease-in-out infinite;
+}
