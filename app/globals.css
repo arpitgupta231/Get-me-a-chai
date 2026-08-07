@@ -35,3 +35,28 @@
 .animate-blink {
   animation: blink-dot 1.4s ease-in-out infinite;
 }
+
+/* ── ConfirmGate animations ──────────────────────────────── */
+@keyframes gateIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes gatePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.25); }
+  50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+}
+
+.animate-gate-in {
+  animation: gateIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gate-pulse {
+  animation: gatePulse 2.4s ease-in-out infinite;
+}

@@ -2,8 +2,10 @@
 import React, { useState } from 'react'
 import Image from 'next/image'
 import Dashboard from '@/components/Dashboard'
+import ConfirmGate from './confirmgate'
 
-const Crowdfund = () => {
+const Crowdfund = ({params}) => {
+  const [gateConfirmed, setGateConfirmed] = useState(false)
   const [formData, setFormData] = useState({ name: '', amount: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -50,7 +52,13 @@ const Crowdfund = () => {
   }
 
   return (
-    <div className="w-full min-h-screen flex flex-col items-center">
+    <>
+      {/* ── Disclaimer Gate ────────────────────────────────────── */}
+      {!gateConfirmed && (
+        <ConfirmGate onConfirm={() => setGateConfirmed(true)} />
+      )}
+
+      <div className={`w-full min-h-screen flex flex-col items-center transition-all duration-700 ${gateConfirmed ? 'opacity-100 blur-0' : 'opacity-30 blur-sm pointer-events-none select-none'}`}>
 
       {/* ── Blurred Background Hero ─────────────────────────────── */}
       <div className="relative w-full min-h-screen flex items-end justify-center overflow-hidden">
@@ -65,14 +73,14 @@ const Crowdfund = () => {
 
         {/* Gradient overlay */}
         <div
-          className="absolute inset-0 z-[1] "
+          className="absolute inset-0 z-1 "
           style={{
             background: 'linear-gradient(to bottom, rgba(9,9,11,0.15) 0%, rgba(9,9,11,0.85) 85%, rgba(9,9,11,1) 100%)'
           }}
         />
 
         {/* Hero inner — two columns: left content + right dashboard */}
-        <div className="relative z-[2] w-full max-w-[1280px] mx-auto px-8 md:px-16 pb-22
+        <div className="relative z-2 w-full max-w-7xl mx-auto px-8 md:px-16 pb-22
                         flex flex-col md:flex-row items-end gap-8">
 
           {/* Left: heading, progress, form */}
@@ -88,7 +96,7 @@ const Crowdfund = () => {
             </h1>
 
             {/* Progress bar */}
-            <div className="w-full max-w-[480px]">
+            <div className="w-full max-w-120">
               <div className="h-2 rounded-full bg-white/12 overflow-hidden">
                 <div
                   className="h-full rounded-full bg-linear-to-r from-amber-500 to-red-500 transition-all duration-1000 ease-out"
@@ -97,12 +105,12 @@ const Crowdfund = () => {
               </div>
               <div className="flex justify-between items-baseline mt-3">
                 <span className='text-lg font-bold text-amber-400'>₹{crowdfundData.raisedAmount.toLocaleString('en-IN')} <span className="text-xs font-semibold text-white/50 uppercase">Raised</span></span>
-                <span className='text-lg font-bold text-amber-600 '>₹{crowdfundData.goalAmount.toLocaleString('en-IN')} <span className="text-xs font-semibold uppercase">Goal</span></span>
+                <span className='text-lg font-bold text-red-500 '>₹{crowdfundData.goalAmount.toLocaleString('en-IN')} <span className="text-xs font-semibold uppercase">Goal</span></span>
               </div>
             </div>
 
             {/* Donation form */}
-            <div className="w-full max-w-[480px] animate-fade-up-delay-1 p-5 border border-zinc-700 rounded-xl bg-zinc-900/70">
+            <div className="w-full max-w-120 animate-fade-up-delay-1 p-5 border border-zinc-700 rounded-xl bg-zinc-900/70">
               <h2 className="text-xl font-bold text-white">Make a Contribution</h2>
               <p className="text-sm text-white/50 mb-3">Every drop fills the ocean</p>
 
@@ -175,8 +183,8 @@ const Crowdfund = () => {
                               hover:not-disabled:-translate-y-0.5 hover:not-disabled:shadow-[0_8px_32px_rgba(245,158,11,0.35)]
                               active:not-disabled:translate-y-0
                               ${submitted
-                                ? 'bg-linear-to-br from-green-500 to-green-600 text-white shadow-[0_4px_24px_rgba(34,197,94,0.25)]'
-                                : 'bg-linear-to-br from-amber-400 to-amber-500 text-black'}
+                                ? 'bg-linear-to-br from-white to-zinc-500 text-black shadow-[0_4px_24px_#504f4c85.]'
+                                : 'bg-linear-to-br from-amber-400 to-amber-600 text-black'}
                               ${isSubmitting ? 'opacity-70 cursor-wait' : ''}`}
                 >
                   {isSubmitting
@@ -195,16 +203,17 @@ const Crowdfund = () => {
       </div>
 
       {/* ── About Section (below hero) ──────────────────────────── */}
-      <section className="w-full max-w-[900px] px-8 md:px-16 py-16 animate-fade-up-delay-2">
+      <section className="w-full max-w-225 px-8 md:px-16 py-16 animate-fade-up-delay-2">
         <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-2
                        before:content-[''] before:inline-block before:w-1 before:h-6 before:bg-linear-to-b before:from-amber-500 before:to-red-500 before:rounded-sm">
           About This Campaign
         </h2>
-        <p className="text-base leading-7 text-white/65 max-w-[640px]">
+        <p className="text-base leading-7 text-white/65 max-w-160">
           {crowdfundData.bio}
         </p>
       </section>
     </div>
+    </>
   )
 }
 
