@@ -1,6 +1,6 @@
 import React from 'react'
 
-const CreateCrowdfuns = () => {
+const CreateCrowdfunds = () => {
   return (
     <div>
       create a crowdfund
@@ -8,4 +8,4 @@ const CreateCrowdfuns = () => {
   )
 }
 
-export default CreateCrowdfuns
+export default CreateCrowdfunds

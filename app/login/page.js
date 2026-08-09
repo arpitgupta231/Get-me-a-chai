@@ -8,7 +8,7 @@ const Login = () => {
     const {data : session}= useSession()
     const router = useRouter()
     if(session){
-        router.push("/")
+        router.push(`/${session.user.name}`)
         return null
     }
 

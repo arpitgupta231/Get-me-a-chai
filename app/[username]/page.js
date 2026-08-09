@@ -3,12 +3,13 @@ import React, { useState, use } from 'react'
 import Image from 'next/image'
 import { FaInstagram, FaYoutube } from "react-icons/fa";
 import Link from 'next/link';
+import { useSession } from 'next-auth/react';
 
 const Username = ({ params }) => {
   const { username } = use(params)
   const [activeTab, setActiveTab] = useState('home')
   const [Posts, setPosts] = useState([])
-
+  
   return (
     <>
       <div className='relative Cover w-full h-80'>
@@ -20,7 +21,7 @@ const Username = ({ params }) => {
       <div className="info w-full  mt-14 px-25 py-3 flex justify-between items-center ">
         <div className="data  ">
           <h1 className='font-bold text-xl'>@{username}</h1>
-          <h1 className='font-bold text-2xl'>Arpit</h1>
+          <h1 className='font-bold text-2xl'>arpit</h1>
           <p className="bio text-sm">playbboi carti fan</p>
           <p className='text-zinc-500 font-semibold'>200 Posts</p>
           <div className="social w-fit flex gap 2 mt-1.5">
