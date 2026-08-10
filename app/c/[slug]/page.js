@@ -15,7 +15,6 @@ const Crowdfund = ({params}) => {
   const crowdfundData = {
     title: "Assam Flood Relief Fund",
     bio: "The devastating floods in Assam have displaced thousands of families, destroying homes, livelihoods, and hope. Your generous contribution will help provide emergency shelter, clean drinking water, medical supplies, and food to those who need it the most. Every rupee counts — together, we can rebuild lives and restore hope to the people of Assam.",
-    coverImage: "/crowdfund-default-bg.png",   // creator sets this
     goalAmount: 500000,
     raisedAmount: 187500,
     isLive: true,
@@ -63,7 +62,7 @@ const Crowdfund = ({params}) => {
       {/* ── Blurred Background Hero ─────────────────────────────── */}
       <div className="relative w-full min-h-screen flex items-end justify-center overflow-hidden">
         <Image
-          src={crowdfundData.coverImage}
+          src="/crowdfund-default-bg.png"
           alt="Crowdfund cover"
           fill
           priority
