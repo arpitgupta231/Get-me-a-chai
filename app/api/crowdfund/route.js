@@ -3,6 +3,7 @@ import { authoptions } from "@/app/api/auth/[...nextauth]/route";
 import mongoose from "mongoose";
 import User from "@/models/User";
 import Crowdfund from "@/models/Crowdfund";
+import Donation from "@/models/Donation";
 import { NextResponse } from "next/server";
 
 export async function POST(request) {
@@ -89,6 +90,68 @@ export async function POST(request) {
     console.error("Error creating crowdfund:", error);
     return NextResponse.json(
       { error: error.message || "Failed to create campaign." },
+      { status: 500 }
+    );
+  }
+}
+
+export async function GET(request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const slug = searchParams.get("slug");
+
+    if (!slug) {
+      return NextResponse.json(
+        { error: "Missing 'slug' query parameter." },
+        { status: 400 }
+      );
+    }
+
+    await mongoose.connect("mongodb://localhost:27017/chai_test_db");
+
+    const crowdfund = await Crowdfund.findOne({ slug }).populate("owner", "username name pfp").lean();
+
+    if (!crowdfund) {
+      return NextResponse.json(
+        { error: "Campaign not found." },
+        { status: 404 }
+      );
+    }
+
+    // Convert Buffer images to base64 data URIs for the client
+    const images = (crowdfund.images || []).map((img) => {
+      if (img.data && img.contentType) {
+        const base64 = Buffer.from(img.data).toString("base64");
+        return { src: `data:${img.contentType};base64,${base64}` };
+      }
+      return null;
+    }).filter(Boolean);
+
+    // Fetch recent donations for this crowdfund
+    const donations = await Donation.find(
+      { crowdfund: crowdfund._id, status: "completed" }
+    )
+      .sort({ createdAt: -1 })
+      .limit(7)
+      .select("name amount createdAt")
+      .lean();
+
+    return NextResponse.json({
+      title: crowdfund.title,
+      bio: crowdfund.bio,
+      goalAmount: crowdfund.goalAmount,
+      raisedAmount: crowdfund.raisedAmount,
+      isLive: crowdfund.isLive,
+      endDate: crowdfund.endDate,
+      createdAt: crowdfund.createdAt,
+      owner: crowdfund.owner,
+      images,
+      donations,
+    });
+  } catch (error) {
+    console.error("Error fetching crowdfund:", error);
+    return NextResponse.json(
+      { error: error.message || "Failed to fetch campaign." },
       { status: 500 }
     );
   }

@@ -37,6 +37,12 @@ const Dashboard = ({ donations = [], isLive = false }) => {
             </span>
           </div>
         ))}
+        {donations.length === 0 && (
+          <div className="flex items-center justify-center p-8 h-full text-sm text-zinc-400">
+            No donations yet.
+          </div>
+        )}
+
       </div>
     </div>
   )
