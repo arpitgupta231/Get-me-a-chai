@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 import User from "@/models/User";
 
 export const authoptions     = NextAuth({
+  secret: process.env.NEXTAUTH_SECRET,
   providers: [
     GitHub({
       clientId: process.env.GITHUB_ID,

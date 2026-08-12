@@ -1,8 +1,10 @@
 "use client"
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
+import slugify from 'slugify'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
 
 const PHASES = [
   { id: 1, label: "Details",  icon: "✏️" },
@@ -20,14 +22,17 @@ const CreateCrowdfunds = () => {
   const [isAnimating, setIsAnimating] = useState(false)
   const [isPublishing, setIsPublishing] = useState(false)
 
-  const [formData, setFormData] = useState({
+
+  const [errors, setErrors] = useState({})
+  const [images, setImages] = useState([])
+
+  
+    const [formData, setFormData] = useState({
     title: '',
     bio: '',
     goalAmount: '',
     endDate: '',
   })
-  const [errors, setErrors] = useState({})
-  const [images, setImages] = useState([])
 
   // ── Image handling ─────────────────────────────────────
   const handleImageAdd = (e) => {
@@ -47,18 +52,14 @@ const CreateCrowdfunds = () => {
   }
 
   // Default end date: 30 days from today
-  useEffect(() => {
+  const getDefaultEndDate = () => {
     if (!formData.endDate) {
       const d = new Date()
       d.setDate(d.getDate() + 30)
       setFormData(prev => ({ ...prev, endDate: d.toISOString().split('T')[0] }))
     }
-  }, [])
+  }
 
-  // Redirect to login if not authenticated
-  useEffect(() => {
-    if (status === 'unauthenticated') router.push('/login')
-  }, [status])
 
   const handleChange = (e) => {
     const { name, value } = e.target
@@ -67,8 +68,7 @@ const CreateCrowdfunds = () => {
   }
 
   // Auto-generate slug from title
-  const generateSlug = (title) =>
-    title.toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-').replace(/-+/g, '-').slice(0, 60)
+  const generateSlug = (title) => slugify(title, { lower: true, strict: true, trim: true, replacement: '-' })
 
   // ── Format currency ──────────────────────────────────────
   const formatINR = (v) => {
@@ -92,8 +92,6 @@ const CreateCrowdfunds = () => {
   const goTo = (target) => {
     if (isAnimating || target < 1 || target > 4) return
     if (target > phase && phase === 1 && !validatePhase1()) return
-    // Can't skip ahead past phase 2 from phase 1
-    if (phase === 1 && target > 2 && !validatePhase1()) return
     setDirection(target > phase ? 1 : -1)
     setIsAnimating(true)
     setTimeout(() => {
@@ -108,10 +106,40 @@ const CreateCrowdfunds = () => {
   // ── Publish ──────────────────────────────────────────────
   const handlePublish = async () => {
     setIsPublishing(true)
-    // Simulate API call — replace with real fetch to your API route
-    await new Promise(r => setTimeout(r, 2000))
-    setIsPublishing(false)
-    goTo(4)
+    try {
+      const payload = {
+        slug: generateSlug(formData.title),
+        title: formData.title.trim(),
+        bio: formData.bio.trim(),
+        goalAmount: Number(formData.goalAmount),
+        endDate: formData.endDate,
+        images: images, // array of { src: dataURI, name } — API handles base64 extraction
+      }
+
+      const res = await fetch('/api/crowdfund', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+
+      const data = await res.json()
+
+      if (!res.ok) {
+        // Surface server-side validation / duplicate-slug errors
+        setErrors(prev => ({ ...prev, publish: data.error || 'Something went wrong.' }))
+        setIsPublishing(false)
+        return
+      }
+
+      // Clear any prior publish errors and move to success phase
+      setErrors(prev => ({ ...prev, publish: '' }))
+      setIsPublishing(false)
+      goTo(4)
+    } catch (err) {
+      console.error('Publish failed:', err)
+      setErrors(prev => ({ ...prev, publish: 'Network error — please try again.' }))
+      setIsPublishing(false)
+    }
   }
 
   // ── Loading / Auth guard ─────────────────────────────────
@@ -289,7 +317,7 @@ const CreateCrowdfunds = () => {
                     value={formData.endDate}
                     onChange={handleChange}
                     className={`bg-white/5 border rounded-xl px-5 py-3.5 text-base text-white outline-none
-                                transition-all duration-250 [color-scheme:dark]
+                                transition-all duration-250 scheme-dark
                                 focus:border-amber-500 focus:ring-3 focus:ring-amber-500/15 focus:bg-white/8
                                 ${errors.endDate ? 'border-red-500/60' : 'border-white/10'}`}
                   />
@@ -401,8 +429,8 @@ const CreateCrowdfunds = () => {
                     <div className="flex flex-wrap gap-2">
                       {/* Uploaded images */}
                       {images.map((img, i) => (
-                        <div key={i} className="relative w-[72px] h-[72px] rounded-lg overflow-hidden border border-white/10 group">
-                          <img src={img.src} alt={img.name} className="w-full h-full object-cover" />
+                        <div key={i} className="relative w-18 h-18 rounded-lg overflow-hidden border border-white/10 group">
+                          <Image src={img.src} alt={img.name} className="w-full h-full object-cover" width={72} height={72} />
                           <button
                             onClick={() => removeImage(i)}
                             className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100
@@ -417,7 +445,7 @@ const CreateCrowdfunds = () => {
                       ))}
 
                       {/* Add image button */}
-                      <label className="w-[72px] h-[72px] rounded-lg border-2 border-dashed border-white/15
+                      <label className="w-18 h-18 rounded-lg border-2 border-dashed border-white/15
                                         flex items-center justify-center cursor-pointer
                                         transition-all duration-200 hover:border-amber-500/40 hover:bg-amber-500/5">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
@@ -541,7 +569,7 @@ const CreateCrowdfunds = () => {
               PHASE 4 — It's Live! (Success + Animation)
               ════════════════════════════════════════════════════ */}
           {phase === 4 && (
-            <div className="flex flex-col items-center justify-center py-10">
+            <div className="flex flex-col items-center justify-center  pb-10">
 
               {/* Pulsing live ring */}
               <div className="relative w-40 h-40 mb-10">
@@ -602,15 +630,15 @@ const CreateCrowdfunds = () => {
 
                 {/* Action buttons */}
                 <div className="flex items-center justify-center gap-4">
-                  <a
-                    href={`/c/${slug}`}
+                  <button
+                    onClick={() => router.push(`/c/${slug}`)}
                     className="px-8 py-3 text-sm font-bold text-black no-underline
                                bg-linear-to-br from-amber-400 to-amber-600 rounded-xl
                                shadow-[0_4px_24px_rgba(245,158,11,0.3)]
-                               transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(245,158,11,0.4)]"
+                               transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(245,158,11,0.4)] cursor-pointer"
                   >
                     View Campaign →
-                  </a>
+                  </button>
                   <button
                     onClick={() => router.push('/')}
                     className="px-6 py-3 text-sm font-semibold text-white/60
