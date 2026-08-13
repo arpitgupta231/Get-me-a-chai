@@ -2,7 +2,7 @@ import React from 'react'
 
 const Dashboard = ({ donations = [], isLive = false }) => {
   return (
-    <div className="flex-1 w-full md:max-w-[360px] border border-zinc-700 rounded-xl bg-zinc-900/70
+    <div className="flex-1 w-full md:max-w-90 border border-zinc-700 rounded-xl bg-zinc-900/70
                     p-3 animate-fade-up-delay-2 flex flex-col">
 
       {/* Live status header */}

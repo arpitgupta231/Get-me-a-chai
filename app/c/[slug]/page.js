@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react'
 import { useParams } from 'next/navigation'
 import Image from 'next/image'
 import Dashboard from '@/components/Dashboard'
+import ImageDrawer from '@/components/ImageDrawer'
 import ConfirmGate from './confirmgate'
 import useRouter from 'next/navigation'
 
@@ -278,6 +279,9 @@ const Crowdfund = () => {
                 </div>
               )}
             </div>
+
+            {/* Right: Campaign Images */}
+            <ImageDrawer images={crowdfundData.images || []} />
           </div>
         </section>
       </div>

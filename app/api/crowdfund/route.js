@@ -118,11 +118,10 @@ export async function GET(request) {
       );
     }
 
-    // Convert Buffer images to base64 data URIs for the client
-    const images = (crowdfund.images || []).map((img) => {
+    // Return image URLs instead of base64 data URIs
+    const images = (crowdfund.images || []).map((img, index) => {
       if (img.data && img.contentType) {
-        const base64 = Buffer.from(img.data).toString("base64");
-        return { src: `data:${img.contentType};base64,${base64}` };
+        return { src: `/api/crowdfund/${slug}/images/${index}` };
       }
       return null;
     }).filter(Boolean);
