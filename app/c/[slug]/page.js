@@ -56,12 +56,36 @@ const Crowdfund = () => {
     e.preventDefault()
     if (!formData.name || !formData.amount) return
     setIsSubmitting(true)
-    // Simulate API call
-    await new Promise((r) => setTimeout(r, 1200))
-    setIsSubmitting(false)
-    setSubmitted(true)
-    setTimeout(() => setSubmitted(false), 3000)
-    setFormData({ name: '', amount: '' })
+
+    try {
+      const res = await fetch(`/api/crowdfund/${encodeURIComponent(slug)}/donate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: formData.name, amount: Number(formData.amount) }),
+      })
+      const data = await res.json()
+
+      if (!res.ok) {
+        alert(data.error || 'Donation failed.')
+        return
+      }
+
+      // Update local state so UI reflects the new donation instantly
+      setCrowdfundData((prev) => ({
+        ...prev,
+        raisedAmount: prev.raisedAmount + Number(formData.amount),
+        donations: [data.donation, ...(prev.donations || [])].slice(0, 7),
+      }))
+
+      setSubmitted(true)
+      setTimeout(() => setSubmitted(false), 3000)
+      setFormData({ name: '', amount: '' })
+    } catch (err) {
+      console.error('Donation error:', err)
+      alert('Something went wrong. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   // ── Loading state ───────────────────────────────────────────
