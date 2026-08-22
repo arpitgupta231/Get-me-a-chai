@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { useSession, signIn, signOut } from 'next-auth/react'
 import { CiGift } from "react-icons/ci";
 import { LayoutDashboard, LogOut, User } from 'lucide-react'
+import { GooeyInput } from './ui/gooey-input'
 
 const Navbar = ({ className = '' }) => {
     const { data: session } = useSession()
@@ -27,6 +28,7 @@ const Navbar = ({ className = '' }) => {
             </button>
             {session && (<>
                 <ul className='flex gap-8 items-center'>
+                    <GooeyInput placeholder="Search"/>
                     <button className="flex gap-2 cursor-pointer  text-xs font-semibold tracking-widest uppercase text-amber-400 bg-amber-400/12 border border-amber-400/25 px-4 py-1.5 rounded-full hover:brightness-120" onClick={()=>{router.push('/c/create')}}>
                          <CiGift size={15}/> create a Crowdfund
                     </button>
