@@ -8,8 +8,7 @@ export default function Home() {
   return (
     <>
     <div className="text-white flex flex-col justify-center items-center min-h-[44vh] mt-10 mb-3">
-      <div className="font-extrabold text-6xl mb-4 mt-10 flex gap-2 items-center
-      ">Buy Me a Chai <Image src="/tea.gif" alt="" width={88} height={88} /></div>
+      <div className="font-extrabold text-6xl mb-4 mt-10 flex gap-2 items-center">Buy Me a Chai <Image src="/tea.gif" alt="" width={88} height={88} /></div>
       <p className="text-zinc-600 text-lg">A Crowdfunding Platform for Creators. Get funded by your fans and followers. Start Now!!</p>
       <div className="my-10 space-x-3">
         <button

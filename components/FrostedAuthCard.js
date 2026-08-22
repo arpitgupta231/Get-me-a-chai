@@ -66,22 +66,15 @@ export function FrostedAuthCard({
   }
 
   return (
-    <section className="relative flex min-h-[calc(100vh-8rem)] w-full items-center justify-center overflow-hidden px-4 py-10">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(20,184,166,0.28),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(251,191,36,0.22),transparent_30%),linear-gradient(135deg,#111827,#09090b_48%,#18181b)]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[length:32px_32px] opacity-35" />
+    <section className="relative flex min-h-[calc(100vh-4rem)] w-full items-center justify-center overflow-hidden px-4 py-8 sm:py-10">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_18%_12%,rgba(251,191,36,0.32),transparent_30%),radial-gradient(circle_at_82%_86%,rgba(245,158,11,0.24),transparent_32%),radial-gradient(circle_at_52%_48%,rgba(255,255,255,0.08),transparent_22%),linear-gradient(135deg,#111827,#09090b_48%,#18181b)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-[length:32px_32px] opacity-30" />
+      <div className="absolute inset-0 bg-black/30" />
 
-      <div className="relative w-full max-w-md rounded-[28px] border border-white/15 bg-black/40 p-7 text-white shadow-2xl backdrop-blur-xl sm:p-8">
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close authentication form"
-          className="absolute right-5 top-5 rounded-full p-2 text-white/60 transition hover:bg-white/10 hover:text-white"
-        >
-          <FiX size={20} />
-        </button>
+      <div className="relative flex h-fit w-full max-w-md flex-col overflow-hidden rounded-[28px] border border-white/18 bg-zinc-950/55 p-6 text-white shadow-[0_24px_80px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 before:pointer-events-none before:absolute before:inset-px before:rounded-[27px] before:border before:border-white/8 before:bg-[linear-gradient(135deg,rgba(255,255,255,0.12),transparent_34%,rgba(255,255,255,0.04))] before:content-[''] sm:p-7">
 
-        <div className="mb-7 pr-8">
-          <p className="mb-2 text-sm font-medium uppercase tracking-[0.2em] text-teal-300">
+        <div className="relative z-10 mb-4 pr-8">
+          <p className="mb-2 text-sm font-medium uppercase tracking-[0.2em] text-amber-300">
             Get Me A Chai
           </p>
           <h1 className="text-3xl font-semibold tracking-tight">
@@ -95,7 +88,7 @@ export function FrostedAuthCard({
         </div>
 
         {showSignUp && (
-          <div className="mb-6 grid grid-cols-2 rounded-xl border border-white/10 bg-white/5 p-1">
+          <div className="relative z-10 mb-4 grid grid-cols-2 rounded-xl border border-white/12 bg-black/20 p-1 shadow-inner shadow-white/5">
             {["signup", "signin"].map((tab) => (
               <button
                 key={tab}
@@ -103,8 +96,8 @@ export function FrostedAuthCard({
                 onClick={() => setActiveTab(tab)}
                 className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
                   activeTab === tab
-                    ? "bg-white text-zinc-900 shadow"
-                    : "text-white/60 hover:text-white"
+                    ? "bg-white/90 text-zinc-950 shadow"
+                    : "text-white/65 hover:bg-white/8 hover:text-white"
                 }`}
               >
                 {tab === "signup" ? "Sign up" : "Sign in"}
@@ -114,28 +107,28 @@ export function FrostedAuthCard({
         )}
 
         {showCredentials && (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="relative z-10 space-y-2">
           {activeTab === "signup" && (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               <input
                 value={firstName}
                 onChange={(event) => setFirstName(event.target.value)}
                 placeholder="First name"
                 autoComplete="given-name"
-                className="rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-teal-300/70 focus:ring-2 focus:ring-teal-300/20"
+                className="rounded-xl border border-white/12 bg-black/20 px-3 py-2.5 text-sm text-white shadow-inner shadow-white/5 outline-none placeholder:text-white/45 transition focus:border-amber-300/70 focus:bg-white/12 focus:ring-2 focus:ring-amber-300/20"
               />
               <input
                 value={lastName}
                 onChange={(event) => setLastName(event.target.value)}
                 placeholder="Last name"
                 autoComplete="family-name"
-                className="rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-teal-300/70 focus:ring-2 focus:ring-teal-300/20"
+                className="rounded-xl border border-white/12 bg-black/20 px-3 py-2.5 text-sm text-white shadow-inner shadow-white/5 outline-none placeholder:text-white/45 transition focus:border-amber-300/70 focus:bg-white/12 focus:ring-2 focus:ring-amber-300/20"
               />
             </div>
           )}
 
           <div className="group relative">
-            <FiMail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-black transition group-focus-within:text-teal-300" />
+            <FiMail className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-white/45 transition group-focus-within:text-amber-300" />
             <input
               type="email"
               value={email}
@@ -143,23 +136,11 @@ export function FrostedAuthCard({
               placeholder="Email address"
               autoComplete="email"
               required
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-teal-300/70 focus:ring-2 focus:ring-teal-300/20 pl-10"
+              className="w-full rounded-xl border border-white/12 bg-black/20 px-3 py-2.5 pl-10 text-sm text-white shadow-inner shadow-white/5 outline-none placeholder:text-white/45 transition focus:border-amber-300/70 focus:bg-white/12 focus:ring-2 focus:ring-amber-300/20"
             />
           </div>
 
-          {activeTab === "signup" && (
-            <div className="group relative">
-              <FiChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-black transition group-focus-within:text-teal-300" />
-              <input
-                type="tel"
-                value={phoneNumber}
-                onChange={(event) => setPhoneNumber(event.target.value)}
-                placeholder="Phone number"
-                autoComplete="tel"
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-teal-300/70 focus:ring-2 focus:ring-teal-300/20"
-              />
-            </div>
-          )}
+          
 
           <div className="group relative">
             <input
@@ -169,13 +150,13 @@ export function FrostedAuthCard({
               placeholder="Password"
               autoComplete={activeTab === "signup" ? "new-password" : "current-password"}
               required
-              className="w-full rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-sm text-white outline-none placeholder:text-white/40 focus:border-teal-300/70 focus:ring-2 focus:ring-teal-300/20 pr-11"
+              className="w-full rounded-xl border border-white/12 bg-black/20 px-3 py-2.5 pr-11 text-sm text-white shadow-inner shadow-white/5 outline-none placeholder:text-white/45 transition focus:border-amber-300/70 focus:bg-white/12 focus:ring-2 focus:ring-amber-300/20"
             />
             <button
               type="button"
               onClick={() => setShowPassword((value) => !value)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-black transition hover:text-white group-focus-within:text-teal-300"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-white/45 transition hover:text-white group-focus-within:text-amber-300"
             >
               {showPassword ? <FiEyeOff size={18} /> : <FiEye size={18} />}
             </button>
@@ -188,14 +169,14 @@ export function FrostedAuthCard({
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(event) => updateRememberMe(event.target.checked)}
-                  className="size-4 accent-teal-400"
+                  className="size-4 accent-amber-400"
                 />
                 Remember me
               </label>
               <button
                 type="button"
                 onClick={onForgotPassword}
-                className="text-teal-300 hover:text-teal-200"
+                className="text-amber-300 hover:text-amber-200"
               >
                 Forgot password?
               </button>
@@ -211,7 +192,7 @@ export function FrostedAuthCard({
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full rounded-xl bg-teal-400 px-4 py-3 font-semibold text-zinc-950 transition hover:bg-teal-300 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-xl bg-amber-400 px-4 py-2.5 font-semibold text-zinc-950 shadow-lg shadow-amber-950/25 transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? "Please wait..." : activeTab === "signup" ? "Create account" : "Sign in"}
           </button>
@@ -219,14 +200,14 @@ export function FrostedAuthCard({
         )}
 
         {socialProviders.length > 0 && (
-          <>
-            <div className="my-6 flex items-center gap-3 text-xs text-white/40">
+          <div className="relative z-10">
+            <div className="my-3 flex items-center gap-3 text-xs text-white/40">
               <span className="h-px flex-1 bg-white/10" />
               or continue with
               <span className="h-px flex-1 bg-white/10" />
             </div>
 
-            <div className={`grid gap-3 ${socialProviders.length === 1 ? "grid-cols-1" : socialProviders.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
+            <div className={`grid gap-2 ${socialProviders.length === 1 ? "grid-cols-1" : socialProviders.length === 2 ? "grid-cols-2" : "grid-cols-3"}`}>
               {socialProviders.map((provider) => {
             const Icon = { github: FaGithub, google: FaGoogle, apple: FaApple }[provider];
 
@@ -238,14 +219,14 @@ export function FrostedAuthCard({
                 type="button"
                 onClick={() => onSocialLogin(provider)}
                 aria-label={`Continue with ${provider}`}
-                className="flex h-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/80 transition hover:bg-white/10 hover:text-white"
+                className="flex h-11 items-center justify-center rounded-xl border border-white/12 bg-black/20 text-white/80 shadow-inner shadow-white/5 transition hover:bg-white/12 hover:text-white"
               >
                 <Icon size={18} />
               </button>
             );
               })}
             </div>
-          </>
+          </div>
         )}
       </div>
     </section>
