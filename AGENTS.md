@@ -13,6 +13,7 @@ Crowdfunding app ("buy me a chai") built with Next.js 16 App Router, React 19, p
 - **JavaScript only** — do not create `.ts`/`.tsx` files. Path alias `@/*` maps to the repo root (see `jsconfig.json`).
 - React Compiler is enabled (`reactCompiler: true` in `next.config.mjs`) — do not add manual `useMemo`/`useCallback`.
 - UI uses shadcn (`components.json`: style `base-nova`, `tsx: false`) plus the Aceternity registry; components live in `components/ui`. Add via `npx shadcn@latest add <name>`.
+- **Do not use `lucide-react` icons** — use `react-icons` or inline SVGs instead.
 - Remote images are allowlisted per-hostname in `next.config.mjs` (`images.remotePatterns`) — add new hosts there or `next/image` will fail.
 
 ## Auth gotchas

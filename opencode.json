@@ -1,15 +1,15 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "servers": {
-      "magicui": {
-        "type": "local",
-        "command": ["npx", "-y", "@magicuidesign/mcp@latest"]
-      },
-      "shadcn": {
-        "type": "local",
-        "command": ["npx", "-y", "shadcn@latest", "mcp"]
-      }
+    "magicui": {
+      "type": "local",
+      "command": ["npx", "-y", "@magicuidesign/mcp@latest"],
+      "enabled": true
+    },
+    "shadcn": {
+      "type": "local",
+      "command": ["npx", "-y", "shadcn@latest", "mcp"],
+      "enabled": true
     }
   }
 }

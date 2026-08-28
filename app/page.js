@@ -53,7 +53,7 @@ export default function Home() {
           speedScale={1}
         />
         <div className="relative z-10 text-white flex flex-col items-center justify-center min-h-[60vh] px-4 text-center">
-          <div className="w-full max-w-3xl font-extrabold text-5xl sm:text-6xl md:text-7xl mb-6 mt-20">
+          <div className="w-full max-w-3xl font-extrabold mb-6 mt-20">
             <TypewriterEffect
               words={[
                 { text: "Support", className: "text-white" },
