@@ -6,6 +6,7 @@ import GoogleProvider from "next-auth/providers/google";
 import bcrypt from "bcrypt";
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
+import { fetchImageBuffer } from "@/lib/images";
 
 const SALT_ROUNDS = 10;
 
@@ -41,7 +42,10 @@ async function upsertOAuthUser({ email, name, image, provider }) {
   const existingUser = await User.findOne({ email: normalizedEmail });
 
   if (existingUser) {
-    if (image && !existingUser.pfp) existingUser.pfp = image;
+    if (image && !existingUser.pfp) {
+      const pfpBuffer = await fetchImageBuffer(image);
+      if (pfpBuffer) existingUser.pfp = pfpBuffer;
+    }
     if (name && !existingUser.name) existingUser.name = name;
     if (provider && existingUser.provider !== provider) existingUser.provider = provider;
     await existingUser.save();
@@ -52,7 +56,7 @@ async function upsertOAuthUser({ email, name, image, provider }) {
     email: normalizedEmail,
     username: await getUniqueUsername(normalizedEmail),
     name,
-    pfp: image,
+    pfp: image ? await fetchImageBuffer(image) : undefined,
     provider,
   });
 }
@@ -101,11 +105,11 @@ const providers = [
         user.provider = "credentials";
         await user.save();
 
-        return {
+return {
           id: user._id.toString(),
           email: user.email,
           name: user.username,
-          image: user.pfp,
+          image: `/api/users/${encodeURIComponent(user.username)}/avatar`,
         };
       }
 
@@ -126,7 +130,7 @@ const providers = [
         id: existingUser._id.toString(),
         email: existingUser.email,
         name: existingUser.username,
-        image: existingUser.pfp,
+        image: `/api/users/${encodeURIComponent(existingUser.username)}/avatar`,
       };
     },
   }),
@@ -179,16 +183,21 @@ export const authOptions = {
 
         user.id = dbUser._id.toString();
         user.name = dbUser.username;
-        user.image = dbUser.pfp;
+        user.image = `/api/users/${encodeURIComponent(dbUser.username)}/avatar`;
       }
 
       return true;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, trigger, session }) {
       if (user) {
         token.id = user.id;
         token.username = user.name;
         token.picture = user.image || token.picture;
+      }
+
+      if (trigger === "update") {
+        if (session?.user?.name) token.username = session.user.name;
+        if (session?.user?.image) token.picture = session.user.image;
       }
 
       return token;

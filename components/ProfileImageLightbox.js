@@ -1,8 +1,11 @@
 "use client";
 import React from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
 
-const ProfileImageLightbox = ({ image, onClose }) => {
+const ProfileImageLightbox = ({ image, username, onClose }) => {
+  const router = useRouter();
   if (!image) return null;
 
   const closeLightbox = () => onClose && onClose();
@@ -31,11 +34,26 @@ const ProfileImageLightbox = ({ image, onClose }) => {
           </svg>
         </button>
 
-        <img
-          src={image.src}
-          alt={image.alt || "Profile image"}
-          className="max-w-[90%] max-h-[90%] object-contain rounded-lg"
-        />
+        <div className="relative flex items-center justify-center max-w-[80%] max-h-[8  0%] group">
+          <img
+            src={image.src}
+            alt={image.alt || "Profile image"}
+            className="max-w-full max-h-full object-contain rounded-lg"
+          />
+
+          <div className="absolute inset-0 bg-black/50  opacity-0 group-hover:opacity-100 transition-opacity duration-200
+                          flex items-center justify-center rounded-lg">
+            <button
+              type="button"
+              onClick={() => router.push(`/${username}/edit`)}
+              className="h-12 px-6 rounded-full bg-black/50 border border-white/20
+                         text-sm font-semibold text-white cursor-pointer w-fit
+                         hover:bg-black/30 hover:border-black"
+            >
+              Edit picture
+            </button>
+          </div>
+        </div>
       </div>
     </div>,
     document.body

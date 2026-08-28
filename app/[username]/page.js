@@ -1,8 +1,11 @@
 import { notFound } from "next/navigation";
+import { getServerSession } from "next-auth";
+import { authoptions } from "@/app/api/auth/[...nextauth]/route";
 import ProfileClient from "./ProfileClient";
 import { connectDB } from "@/lib/db";
 import Crowdfund from "@/models/Crowdfund";
 import User from "@/models/User";
+import Membership from "@/models/Membership";
 
 function serializeUser(user) {
   return {
@@ -11,12 +14,26 @@ function serializeUser(user) {
     username: user.username,
     name: user.name || "",
     bio: user.bio || "",
-    pfp: user.pfp || "",
-    coverpic: user.coverpic || "",
     instagram: user.instagram || "",
     youtube: user.youtube || "",
     provider: user.provider || "",
     createdAt: user.createdAt?.toISOString() || "",
+  };
+}
+
+function serializeMembership(membership) {
+  if (!membership) return null;
+  return {
+    title: membership.title,
+    description: membership.description || "",
+    tiers: (membership.tiers || []).map((tier) => ({
+      id: tier._id ? tier._id.toString() : "",
+      name: tier.name,
+      price: tier.price,
+      description: tier.description || "",
+      benefits: tier.benefits || [],
+      isActive: tier.isActive !== false,
+    })),
   };
 }
 
@@ -37,6 +54,8 @@ function serializeCampaign(campaign) {
 export default async function Username({ params }) {
   const { username } = await params;
 
+  const session = await getServerSession(authoptions);
+
   await connectDB();
 
   const user = await User.findOne({ username }).lean();
@@ -50,10 +69,18 @@ export default async function Username({ params }) {
     .select("slug title bio goalAmount raisedAmount isLive endDate createdAt")
     .lean();
 
+  const membership = await Membership.findOne({ creator: user._id }).lean();
+
+  const isOwner = Boolean(
+    session?.user?.id && String(session.user.id) === String(user._id)
+  );
+
   return (
     <ProfileClient
       user={serializeUser(user)}
       campaigns={campaigns.map(serializeCampaign)}
+      membership={serializeMembership(membership)}
+      isOwner={isOwner}
     />
   );
 }

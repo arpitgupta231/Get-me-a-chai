@@ -249,7 +249,11 @@ export default function ProfileClient({ user, campaigns, membership, isOwner }) 
       )}
 
       {lightboxOpen && lightboxImage && (
-        <ProfileImageLightbox image={lightboxImage} onClose={() => setLightboxOpen(false)} />
+        <ProfileImageLightbox
+          image={lightboxImage}
+          username={user.username}
+          onClose={() => setLightboxOpen(false)}
+        />
       )}
     </>
   );
