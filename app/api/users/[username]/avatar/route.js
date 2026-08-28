@@ -1,6 +1,6 @@
-import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import User from "@/models/User";
+import { bufferContentType, toBuffer } from "@/lib/images";
 
 function escapeXml(value) {
   return String(value)
@@ -30,17 +30,24 @@ function getHue(username) {
   return Math.abs(hash) % 360;
 }
 
-export async function GET(request, { params }) {
+export async function GET(_request, { params }) {
   const { username } = await params;
   await connectDB();
 
-  const user = await User.findOne({ username }).select("pfp").lean();
+  const user = await User.findOne({ username }).select("username pfp").lean();
 
-  if (user?.pfp) {
-    return NextResponse.redirect(new URL(user.pfp, request.url));
+  const contentType = bufferContentType(toBuffer(user?.pfp));
+
+  if (contentType) {
+    return new Response(toBuffer(user.pfp), {
+      headers: {
+        "Content-Type": contentType,
+        "Cache-Control": "public, no-cache, must-revalidate",
+      },
+    });
   }
 
-  const safeUsername = escapeXml(username || "creator");
+  const safeUsername = escapeXml(user?.username || username || "creator");
   const initials = escapeXml(getInitials(safeUsername));
   const hue = getHue(safeUsername);
 

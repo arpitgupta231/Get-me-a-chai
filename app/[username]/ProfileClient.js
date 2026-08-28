@@ -4,6 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaInstagram, FaYoutube } from "react-icons/fa";
+import MembershipPopup from "./MembershipPopup";
+import ProfileImageLightbox from "@/components/ProfileImageLightbox";
+import { useRouter } from "next/navigation";
 
 function formatINR(amount) {
   return `Rs. ${Number(amount || 0).toLocaleString("en-IN")}`;
@@ -19,36 +22,59 @@ function formatDate(date) {
   });
 }
 
-export default function ProfileClient({ user, campaigns }) {
+export default function ProfileClient({ user, campaigns, membership, isOwner }) {
   const [activeTab, setActiveTab] = useState("home");
+  const [showMemberships, setShowMemberships] = useState(false);
   const displayName = user.name || user.username;
   const bio = user.bio || "This creator has not added a bio yet.";
   const activeCampaigns = campaigns.filter((campaign) => campaign.isLive).length;
+  const hasTiers = (membership?.tiers || []).length > 0;
+  const router = useRouter();
+
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState(null);
+  const openImage = (image) => {
+    setLightboxImage(image);
+    setLightboxOpen(true);
+  };
+  
 
   return (
     <>
-      <div className="relative h-80 w-full overflow-hidden">
+      <button
+        type="button"
+        onClick={() => openImage({ src: `/api/users/${user.username}/coverpic`, alt: `${displayName} cover image` })}
+        className="relative block h-80 w-full overflow-hidden cursor-zoom-in group"
+        aria-label="View cover image"
+      >
         <Image
-          src={user.coverpic || "/crowdfund-default-bg.png"}
+          src={`/api/users/${user.username}/coverpic`}
           alt={`${displayName} cover image`}
           fill
           priority
-          className="object-cover"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
           sizes="100vw"
           unoptimized
         />
         <div className="absolute inset-0 bg-linear-to-b from-black/10 via-transparent to-zinc-950/70" />
-      </div>
+      </button>
 
       <div className="relative z-10 mt-14 flex w-full flex-col gap-6 px-6 pb-3 pt-10 md:flex-row md:items-start md:justify-between md:px-25">
-        <Image
-          src={user.pfp || `/api/users/${user.username}/avatar`}
-          alt={`${displayName} profile picture`}
-          width={120}
-          height={120}
-          className="absolute -top-28 left-6 z-20 h-[120px] w-[120px] rounded-3xl border border-zinc-600 bg-zinc-900 object-cover shadow-2xl md:left-25"
-          unoptimized
-        />
+        <button
+          type="button"
+          onClick={() => openImage({ src: `/api/users/${user.username}/avatar`, alt: `${displayName} profile picture` })}
+          className="absolute -top-28 left-6 z-20 h-[120px] w-[120px] cursor-zoom-in rounded-3xl border border-zinc-600 bg-zinc-900 object-cover shadow-2xl md:left-25"
+          aria-label="View profile picture"
+        >
+          <Image
+            src={`/api/users/${user.username}/avatar`}
+            alt={`${displayName} profile picture`}
+            width={120}
+            height={120}
+            className="h-full w-full rounded-3xl object-cover"
+            unoptimized
+          />
+        </button>
         <div className="pt-3">
           <h1 className="text-xl font-bold text-zinc-400">@{user.username}</h1>
           <h2 className="mt-1 text-2xl font-bold">{displayName}</h2>
@@ -85,19 +111,34 @@ export default function ProfileClient({ user, campaigns }) {
           )}
         </div>
 
-        <div className="flex w-fit gap-4">
-          <button
-            type="button"
-            className="cursor-pointer rounded-full bg-linear-to-r from-white to-zinc-400 px-5 py-3 font-bold text-black shadow-lg shadow-white/20 transition-all duration-300 hover:brightness-110"
-          >
-            Join for Free
-          </button>
-          <button
-            type="button"
-            className="cursor-pointer rounded-full border border-zinc-700 bg-zinc-800 px-5 py-3 font-bold text-white transition-all duration-300 hover:bg-zinc-700"
-          >
-            See Campaigns
-          </button>
+        <div className="flex w-fit flex-wrap gap-4">
+          {isOwner && (
+            
+            <button
+              type="button"
+              className="bg-linear-to-tr from-amber-500 to-amber-700 text-zinc-900 font-bold rounded-full px-8 py-3.5 text-lg hover:brightness-130 transition-all duration-300 cursor-pointer shadow-lg shadow-amber-400/20"
+              onClick={() => router.push(`/${user.username}/edit`)}
+            >
+              Edit Profile
+            </button>
+          )}
+          {(hasTiers || isOwner) && (
+            <button
+              type="button"
+              onClick={() => setShowMemberships(true)}
+              className="cursor-pointer rounded-full border border-zinc-700 bg-zinc-800 px-5 py-3 font-bold text-white transition-all duration-300 hover:bg-zinc-700"
+            >
+              View Memberships
+            </button>
+          )}
+          {!isOwner && !hasTiers && (
+            <button
+              type="button"
+              className="cursor-pointer rounded-full bg-linear-to-r from-white to-zinc-400 px-5 py-3 font-bold text-black shadow-lg shadow-white/20 transition-all duration-300 hover:brightness-110"
+            >
+              Join for Free
+            </button>
+          )}
         </div>
       </div>
 
@@ -196,6 +237,20 @@ export default function ProfileClient({ user, campaigns }) {
           )}
         </div>
       </section>
+
+      {showMemberships && (
+        <MembershipPopup
+          isOpen={showMemberships}
+          onClose={() => setShowMemberships(false)}
+          user={user}
+          membership={membership}
+          isOwner={isOwner}
+        />
+      )}
+
+      {lightboxOpen && lightboxImage && (
+        <ProfileImageLightbox image={lightboxImage} onClose={() => setLightboxOpen(false)} />
+      )}
     </>
   );
 }

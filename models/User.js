@@ -8,9 +8,9 @@ const UserSchema = new Schema({
     bio : {type: String},
     password : {type: String},
     phoneNumber : {type: String},
-    provider : {type: String, default: "credentials"},
-    pfp : {type: String},
-    coverpic : {type: String},
+provider : {type: String, default: "credentials"},
+pfp : {type: Buffer},
+    coverpic : {type: Buffer},
     instagram : {type: String},
     youtube : {type: String},
     createdAt : {type:Date, default:Date.now}
